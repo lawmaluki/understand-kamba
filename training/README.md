@@ -1,5 +1,7 @@
 # Training
 
+For a review of the translation plateau and voice quality problem, start with [review/README.md](review/README.md). It separates verified results, workflow findings, and the questions still requiring experiments.
+
 Improve the translator using only existing public data, on a free Kaggle or Colab GPU.
 
 | File | What it does |
@@ -16,7 +18,7 @@ Improve the translator using only existing public data, on a free Kaggle or Cola
 
 1. Open [kaggle.com](https://www.kaggle.com) → *Create* → *Notebook* → *File* → *Import notebook* → upload `finetune_kaggle.ipynb` (or open it in Google Colab).
 2. Turn on the GPU (Kaggle: *Accelerator: GPU T4 x2* and *Internet: On*; Colab: *Runtime → T4 GPU*).
-3. *Run all*. It takes about 1.5–2 hours and prints a table: original vs fine-tuned model, on FLORES devtest (formal text) and on 10 held-out children's stories (everyday text), in both directions.
+3. Set `CODE_REF` to the published commit containing the current workflow, then *Run all*. Each attempt gets its own output folder and must complete before results can be displayed. Earlier runs took about 1.5–2 hours. The notebook prints a table: original vs fine-tuned model, on FLORES devtest (formal text) and on 10 held-out children's stories (everyday text), in both directions.
 4. Only if the fine-tuned model is better on both test sets, run the last cell to upload it (privately) to Hugging Face. It can then be put on the Space by setting `NLLB_GPU_MODEL_ID` to the new model.
 
 Check: `python training/finetune_nllb.py --model facebook/nllb-200-distilled-600M --smoke` runs a tiny version on CPU.
@@ -127,7 +129,7 @@ and `data/kam_swh.tsv`: their upstream corpus (kithyadan/kikamba-corpus) was rew
 | FLORES devtest, Kikamba → English | 44.08 | 43.89 |
 | FLORES devtest, English → Kikamba | 33.13 | 33.19 |
 
-All changes are within run-to-run noise (about ±0.5); not deployed. A Kikamba speaker judged the held-out story
+The changes are small and mixed; the new model was not deployed. Replicated runs are not available here to establish a run-to-run noise range. A Kikamba speaker judged the held-out story
 references clearly better than the new model's output. Two causes visible in the outputs:
 
 - DDD transcripts mix spellings of the tilde vowels (some sessions write î, û or ū for ĩ, ũ); the model copied them.
@@ -135,4 +137,21 @@ references clearly better than the new model's output. Two causes visible in the
 - DDD covers cultural topics (weddings, burials, etiquette), not everyday objects, so words such as *muvuko* (bag),
   *sokisi* (socks) or *ngovia* (hat) stay unknown. Back-translation can only teach words its sentences contain.
 
-Conclusion: existing public data is exhausted. Further gains need sentences checked by Kikamba speakers.
+These runs have not established further gains from this back-translation setup. They do not prove that all public data is exhausted; review the pipeline and evaluate speaker-checked examples before drawing that conclusion.
+
+
+## Experimental HF mined supplement
+
+`finetune_kaggle.ipynb` now has `USE_HF_MINED = True`; set it to `False` for a matched baseline run. Publish/select the updated code and data before running the notebook on Kaggle: its remote checkout cannot see local edits. This experiment adds the separate `training/data/mined/hf_english_kamba.tsv.gz` artifact (482 training candidates), not the raw 1.63M-row dataset or the clean human-translated pool.
+
+The CLI stays opt-in:
+
+```powershell
+venv/Scripts/python.exe training/finetune_nllb.py --mined-file training/data/mined/hf_english_kamba.tsv.gz --mined-keep-frac 0.6 --out nllb-kam-hf-experiment
+```
+
+The source is machine-mined and unreviewed. Export retains train rows at mining score >=1.06, excludes held-out and existing text, and screens the original spelling before vowel normalization. Loading verifies the artifact checksum and rechecks overlap, split, score and status. Additional pairs undergo the existing bidirectional model alignment filter separately from baseline OPUS pairs. At the configured 60% retention, 482 inputs would yield 289 selected pairs if no further loader exclusions apply. Ranking does not certify their correctness.
+
+Clean pairs retain their existing repetition weight; supplemental pairs receive one copy per direction. Reports record source revision, hashes, candidate and retained counts; training_manifest.json stores the exact selected supplemental pairs separately. Human review still applies to the pending review sheets, and approved training pairs can later enter the clean/community route. The loader excludes any such pairs from the mined supplement to avoid double-counting.
+
+Run otherwise matched baseline and augmented experiments with the same model revision, training settings and test sets. Compare outputs and scores before considering deployment. This integration has been checked locally without GPU training; it is not evidence of improved translation. Source licence details remain unconfirmed in the HF card and are recorded in the metadata; keep raw data/manifests out of model uploads while verifying applicable terms.

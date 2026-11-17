@@ -1,0 +1,122 @@
+{
+  "greetings and conversation": [
+    "How has your day been?",
+    "Please say that again slowly.",
+    "I did not understand the last word.",
+    "What would you like me to call you?",
+    "Thank you for waiting for me.",
+    "I will come back tomorrow morning.",
+    "We have not met before.",
+    "Can we talk after lunch?",
+    "I am happy that you arrived safely.",
+    "Please give my greetings to your family."
+  ],
+  "family and home": [
+    "My younger brother is washing the cups.",
+    "Where did you put the house keys?",
+    "Please close the door before you leave.",
+    "The baby has just fallen asleep.",
+    "We need another chair for our visitor.",
+    "There is no clean water in the bucket.",
+    "I left my shoes beside the bed.",
+    "Who will stay with the children today?",
+    "The roof leaks whenever it rains.",
+    "Let us share the work at home."
+  ],
+  "shopping and money": [
+    "How much does this bag cost?",
+    "I would like two kilograms of tomatoes.",
+    "Do you have this shirt in a smaller size?",
+    "Please return the extra money I gave you.",
+    "Can I pay using my phone?",
+    "The price on the receipt is different.",
+    "I only have enough money for one.",
+    "These shoes are too tight for me.",
+    "Please keep the change until I return.",
+    "Which stall sells fresh vegetables?"
+  ],
+  "food and cooking": [
+    "The water has not boiled yet.",
+    "Please add a little more salt.",
+    "We have enough food for everyone.",
+    "I cannot eat food that contains peanuts.",
+    "Keep the milk in a cool place.",
+    "The beans need more time to cook.",
+    "Wash your hands before preparing the food.",
+    "Would you like tea without sugar?",
+    "Please put the leftovers in a covered container.",
+    "The cooking fire has gone out."
+  ],
+  "farming and weather": [
+    "It rained heavily during the night.",
+    "The goats have entered our neighbour's farm.",
+    "We will plant when the soil is wet.",
+    "Which seeds grow well in this area?",
+    "The water tank is almost empty.",
+    "Some leaves have turned yellow.",
+    "Please bring the hoe from the store.",
+    "We need to repair the fence today.",
+    "The maize is ready to be harvested.",
+    "How long has it been since the last rain?"
+  ],
+  "health and appointments": [
+    "I would like to book an appointment.",
+    "My head has been hurting since yesterday.",
+    "Where is the nearest health centre?",
+    "Please explain these instructions to me.",
+    "I need someone to accompany me to the clinic.",
+    "What time will the nurse arrive?",
+    "I have already paid at the reception desk.",
+    "Please tell me when the results are ready.",
+    "I am allergic to this medicine.",
+    "May I speak to the doctor privately?"
+  ],
+  "school and learning": [
+    "Which page are we reading today?",
+    "I forgot my exercise book at home.",
+    "Please show me how to solve this question.",
+    "The teacher will meet the parents on Friday.",
+    "Can I borrow your pencil for a moment?",
+    "Our examination starts at nine o'clock.",
+    "I need more time to finish the assignment.",
+    "The school bus has not arrived yet.",
+    "Let us practise reading this sentence aloud.",
+    "What does this word mean in Kikamba?"
+  ],
+  "work and services": [
+    "I will finish the repairs this afternoon.",
+    "Please send me the measurements first.",
+    "We agreed to meet before the shop opens.",
+    "The machine stopped while I was using it.",
+    "Who is responsible for this delivery?",
+    "I would like a written estimate of the cost.",
+    "My payment has not arrived yet.",
+    "Please check the work before you sign.",
+    "We need to move the meeting to Monday.",
+    "Can you explain what this form is asking?"
+  ],
+  "transport and directions": [
+    "Does this bus stop near the hospital?",
+    "Please tell me when we reach the market.",
+    "How much is the fare to Kitui?",
+    "I left my bag in the vehicle.",
+    "Turn left after the bridge.",
+    "The road is closed because of flooding.",
+    "Can you wait while I collect my luggage?",
+    "We missed the last bus home.",
+    "Is there a shorter route to the school?",
+    "The bicycle has a flat tyre."
+  ],
+  "phones and everyday technology": [
+    "My phone battery is almost empty.",
+    "I cannot hear you clearly on this call.",
+    "Please send the address in a message.",
+    "The network connection keeps dropping.",
+    "I sent the money to the wrong number.",
+    "Do not share your password with anyone.",
+    "Where can I charge my phone?",
+    "Please help me open this document.",
+    "The message was sent twice by mistake.",
+    "I would like to save this recording."
+  ]
+}

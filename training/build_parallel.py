@@ -73,7 +73,7 @@ def main():
                 kam, other = clean(row["kam"]), clean(row[lang])
                 if kam and other:
                     src = f"community:{os.path.basename(path)}"
-                    pairs[lang].setdefault((kam, other), (src, "project", src))
+                    pairs[lang].setdefault((kam, other), (src, row.get("license", "").strip() or "project", row.get("doc", "").strip() or src))
 
     os.makedirs(OUT, exist_ok=True)
     for lang, items in pairs.items():

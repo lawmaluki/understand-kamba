@@ -1,0 +1,14 @@
+{
+  "repo": "michsethowusu/english-kamba_sentence-pairs",
+  "revision": "b06abd3c5401b5fe6e4e43efd820be84eb31d303",
+  "source_sha256": "3916fe66a0b09979187d48b65fef44faa05ea2978809578f2d6cd11321e16fbc",
+  "pool_sha256": "157fe1f0dd531fdf11a9116b6085554ccaacbe1c6391bcd40b3df6c325840246",
+  "sha256": "bb80de3b3f8f12f9b8fef43d131c204aa3347b03c3c7cc381ac13b293d18cfc9",
+  "pairs": 482,
+  "raw_language_screen_rejected": 6,
+  "mining_score_cutoff": 1.06,
+  "split": "train",
+  "review_status": "machine_mined_unreviewed",
+  "source_license": "Unconfirmed in HF card; source terms need verification before redistribution",
+  "note": "Experimental supplement; model alignment filter still required. No human quality certification."
+}

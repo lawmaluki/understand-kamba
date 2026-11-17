@@ -7,6 +7,7 @@ Steps
   1. Data: the clean human pairs (training/data/kam_eng.tsv) and the filtered
      OPUS-NLLB pairs (training/data/opus_filtered.tsv.gz). 10 whole stories are
      held out as an everyday test set; FLORES-200 devtest is the second test set.
+     Optional --mined-file adds a separate experimental mined source, training rows only.
   2. Alignment filter: the base model scores every OPUS pair in both directions
      (dual conditional cross-entropy, Junczys-Dowmunt 2018); the worst-matched
      pairs are dropped.
@@ -18,8 +19,6 @@ Steps
     python training/finetune_nllb.py --model facebook/nllb-200-distilled-1.3B --out nllb-kam-ft
 """
 import argparse
-import csv
-import gzip
 import json
 import os
 import random
@@ -36,7 +35,9 @@ REPO = os.path.dirname(HERE)
 sys.path.insert(0, REPO)
 os.environ.setdefault("DISABLE_SAFETENSORS_CONVERSION", "1")
 
-from app.translate import nllb_generate  # noqa: E402  (same decoding as the app)
+from training.translation_data import load_data, load_back_translation, load_mined_supplement
+from training.translation_evaluation import evaluate
+from training.research_provenance import fingerprint, file_hash, environment, write_json, read_cache
 
 KAM, ENG = "kam_Latn", "eng_Latn"
 SEED = 1234
@@ -45,44 +46,6 @@ DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 
 def log(*a):
     print(time.strftime("%H:%M:%S"), *a, flush=True)
-
-
-# ---------------------------------------------------------------- data
-
-def load_data(n_test_stories: int):
-    with open(os.path.join(HERE, "data", "kam_eng.tsv"), encoding="utf-8") as f:
-        clean = list(csv.DictReader(f, delimiter="\t"))
-    stories = sorted({r["doc"] for r in clean if r["source"] == "glotstorybook"})
-    test_docs = set(random.Random(SEED).sample(stories, n_test_stories))
-    story_test = [(r["kam"], r["eng"]) for r in clean if r["doc"] in test_docs]
-    clean_train = [(r["kam"], r["eng"]) for r in clean if r["doc"] not in test_docs]
-
-    with gzip.open(os.path.join(HERE, "data", "opus_filtered.tsv.gz"), "rt", encoding="utf-8") as f:
-        opus = [(r["kam"], r["eng"]) for r in csv.DictReader(f, delimiter="\t")]
-
-    # FLORES-200 devtest from Meta's official release (training/data/flores200_devtest.tsv).
-    with open(os.path.join(HERE, "data", "flores200_devtest.tsv"), encoding="utf-8") as f:
-        flores_test = [(r["kam"], r["eng"]) for r in csv.DictReader(f, delimiter="	")]
-    return clean_train, opus, story_test, flores_test
-
-
-def load_back_translation(args, tests):
-    """Back-translated pairs as English -> Kikamba examples: machine English as the source, real
-    Kikamba as the target, so the model learns to write natural Kikamba. Test sentences (the
-    everyday test set and the held-out tests) are never included."""
-    if not args.bt_file:
-        return []
-    excluded = {t.strip() for pair in tests for t in pair}
-    everyday = os.path.join(REPO, "eval", "everyday", "sentences.tsv")
-    if os.path.exists(everyday):
-        with open(everyday, encoding="utf-8") as f:
-            excluded |= {r["kam"].strip() for r in csv.DictReader(f, delimiter="\t")}
-    with open(args.bt_file, encoding="utf-8") as f:
-        rows = [r for r in csv.DictReader(f, delimiter="\t") if r["kam"].strip() not in excluded and r["eng"].strip()]
-    random.Random(SEED).shuffle(rows)
-    rows = rows[:8 if args.smoke else args.bt_max]
-    log(f"back-translated pairs: {len(rows):,} (after excluding {len(excluded):,} test sentences)")
-    return [(r["eng"], r["kam"], ENG, KAM) for r in rows]
 
 
 # ---------------------------------------------------------------- alignment scoring
@@ -200,33 +163,10 @@ def train(model, tok, pairs, args, one_way=()):
     return model.merge_and_unload()
 
 
-# ---------------------------------------------------------------- evaluation
-
-def translate(model, tok, sentences, src, tgt, batch=16):
-    out = []
-    for i in range(0, len(sentences), batch):
-        out += nllb_generate(model, tok, sentences[i:i + batch], src, tgt, device=DEVICE)
-    return out
-
-
-def evaluate(model, tok, tests, label):
-    from sacrebleu.metrics import CHRF
-
-    model.eval()
-    scores, outputs = {}, {}
-    for name, pairs in tests.items():
-        kam, eng = [p[0] for p in pairs], [p[1] for p in pairs]
-        for direction, src, refs, sl, tl in (("kam_to_en", kam, eng, KAM, ENG), ("en_to_kam", eng, kam, ENG, KAM)):
-            hyps = translate(model, tok, src, sl, tl)
-            scores[f"{name}/{direction}"] = round(CHRF(word_order=2).corpus_score(hyps, [refs]).score, 2)
-            outputs[f"{name}/{direction}"] = hyps
-            log(f"[{label}] {name} {direction}: chrF++ {scores[f'{name}/{direction}']}")
-    return scores, outputs
-
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default="facebook/nllb-200-distilled-1.3B")
+    ap.add_argument("--revision", default="main", help="prefer an immutable Hub commit for the base model")
     ap.add_argument("--out", default="nllb-kam-ft")
     ap.add_argument("--keep-frac", type=float, default=0.6, help="share of OPUS pairs kept by the alignment filter")
     ap.add_argument("--clean-repeat", type=int, default=3, help="how often the clean human pairs are repeated")
@@ -242,7 +182,10 @@ def main():
     ap.add_argument("--bt-file", help="TSV with columns kam, eng: real Kikamba sentences and their machine English "
                                       "(back-translation); trained in the English -> Kikamba direction only")
     ap.add_argument("--bt-max", type=int, default=40000, help="use at most this many back-translated pairs")
+    ap.add_argument("--mined-file", help="Optional checksummed supplemental mined TSV.gz; never treated as clean human data")
+    ap.add_argument("--mined-keep-frac", type=float, default=0.6, help="Fraction of supplemental mined pairs retained by model alignment")
     args = ap.parse_args()
+    if not 0 < args.mined_keep_frac <= 1: ap.error("--mined-keep-frac must be in (0, 1]")
 
     from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
 
@@ -250,41 +193,90 @@ def main():
     torch.manual_seed(SEED)
     os.makedirs(args.out, exist_ok=True)
     clean_train, opus, story_test, flores_test = load_data(args.test_stories)
+    mined, mined_info = load_mined_supplement(args.mined_file, clean_train + opus + story_test + flores_test, log=log)
     log(f"clean train {len(clean_train)}, OPUS {len(opus):,}, story test {len(story_test)}, FLORES devtest {len(flores_test)}")
     if args.smoke:
         clean_train, opus, story_test, flores_test = clean_train[:8], opus[:16], story_test[:3], flores_test[:3]
+        mined = mined[:8]
         args.max_steps = 2
     tests = {"stories": story_test, "flores_devtest": flores_test}
 
-    tok = AutoTokenizer.from_pretrained(args.model)
-    model = AutoModelForSeq2SeqLM.from_pretrained(args.model).to(DEVICE)
+    model = AutoModelForSeq2SeqLM.from_pretrained(args.model, revision=args.revision).to(DEVICE)
+    tok = AutoTokenizer.from_pretrained(args.model, revision=getattr(model.config, '_commit_hash', None) or args.revision)
     model.generation_config.max_length = None  # the app sets max_new_tokens; silences a warning per batch
 
-    report = {"args": vars(args)}
+    from app.config import settings
+    from datetime import datetime, timezone
+    provenance = {'generated_utc': datetime.now(timezone.utc).isoformat(),
+        'environment': environment(), 'device': DEVICE,
+        'gpu': torch.cuda.get_device_name() if DEVICE == 'cuda' else None,
+        'model': args.model, 'requested_revision': args.revision,
+        'resolved_revision': getattr(model.config, '_commit_hash', None),
+        'tests_sha256': fingerprint(tests),
+        'data_sha256': {name: file_hash(os.path.join(HERE, 'data', name)) for name in
+            ['kam_eng.tsv', 'flores200_devtest.tsv', 'opus_filtered.tsv.gz']},
+        'script_sha256': file_hash(__file__),
+        'pipeline_sha256': {name: file_hash(os.path.join(HERE, name)) for name in
+            ['translation_data.py', 'translation_evaluation.py', 'research_provenance.py']},
+        'decoder_sha256': file_hash(os.path.join(REPO, 'app', 'translate.py')),
+        'decoding': {'num_beams': settings.nllb_num_beams, 'no_repeat_ngram_size': 4,
+            'max_new_tokens': '2 * padded batch input length + 16', 'batch_size': 16,
+            'sentence_splitting': False}, 'seed': SEED}
+    cache_identity = {k: provenance[k] for k in ['model', 'resolved_revision', 'tests_sha256',
+        'decoder_sha256', 'script_sha256', 'pipeline_sha256', 'decoding', 'environment', 'device']}
+    # A local directory has no immutable Hub revision: never reuse its caches.
+    cache_allowed = bool(provenance['resolved_revision']) and not args.smoke
+    base_fingerprint = fingerprint(cache_identity)
+    provenance["mined_supplement"] = mined_info
+    provenance["expansion_common_sha256"] = file_hash(os.path.join(HERE, "expansion", "common.py"))
+    report = {"args": vars(args), 'provenance': provenance}
     base_path = os.path.join(args.out, "base_scores.json")
-    if os.path.exists(base_path) and not args.smoke:  # a rerun after a crash skips the 25-minute base evaluation
-        report["base"] = json.load(open(base_path, encoding="utf-8"))
-        log(f"base scores loaded from {base_path}")
-    elif not args.skip_base_eval:
-        report["base"], _ = evaluate(model, tok, tests, "base")
-        json.dump(report["base"], open(base_path, "w", encoding="utf-8"), indent=2)
+    base_outputs_path = os.path.join(args.out, 'base_outputs.json')
+    cached_base = read_cache(base_outputs_path, base_fingerprint) if cache_allowed else None
+    base_outputs = {}
+    if not args.skip_base_eval:
+        if cached_base and all(len(cached_base.get('outputs', {}).get(f'{name}/{direction}', [])) == len(pairs)
+                for name, pairs in tests.items() for direction in ['kam_to_en', 'en_to_kam']):
+            report['base'], base_outputs = cached_base['scores'], cached_base['outputs']
+            log('Loaded fingerprint-validated baseline predictions')
+        else:
+            report['base'], base_outputs = evaluate(model, tok, tests, 'base', device=DEVICE, log=log)
+            write_json(base_outputs_path, {'fingerprint': base_fingerprint, 'tests': tests,
+                'scores': report['base'], 'outputs': base_outputs, 'provenance': provenance})
+        write_json(base_path, report['base'])
     kept_path = os.path.join(args.out, f"opus_kept_{args.keep_frac}.json")
-    if os.path.exists(kept_path) and not args.smoke:
+    kept_identity = fingerprint({'base': cache_identity, 'opus': fingerprint(opus),
+        'keep_frac': args.keep_frac, 'filter_code': file_hash(__file__)})
+    kept_meta_path = kept_path + '.metadata.json'
+    kept_metadata = read_cache(kept_meta_path, kept_identity) if cache_allowed else None
+    if os.path.exists(kept_path) and kept_metadata and kept_metadata.get('sha256') == file_hash(kept_path):
         opus_kept = [tuple(p) for p in json.load(open(kept_path, encoding="utf-8"))]
         log(f"filtered OPUS pairs loaded from {kept_path} ({len(opus_kept):,})")
     else:
         opus_kept = filter_by_alignment(model, tok, opus, args.keep_frac)
         json.dump(opus_kept, open(kept_path, "w", encoding="utf-8"), ensure_ascii=False)
-    one_way = load_back_translation(args, story_test + flores_test)
-    model = train(model, tok, clean_train * args.clean_repeat + opus_kept, args, one_way=one_way)
-    report["finetuned"], outputs = evaluate(model, tok, tests, "fine-tuned")
+        write_json(kept_meta_path, {'fingerprint': kept_identity, 'sha256': file_hash(kept_path)})
+    mined_kept = filter_by_alignment(model, tok, mined, args.mined_keep_frac) if mined else []
+    log(f"Additional mined pairs retained: {len(mined_kept):,}/{len(mined):,}; human review status: unreviewed")
+    report["training_data_counts"] = {"clean_unique_before_repeat": len(clean_train),
+        "opus_after_alignment": len(opus_kept), "supplement_before_alignment": len(mined),
+        "supplement_after_alignment": len(mined_kept)}
+    one_way = load_back_translation(args, story_test + flores_test, log=log)
+    write_json(os.path.join(args.out, 'training_manifest.json'), {
+        'clean_pairs': clean_train, 'selected_opus_pairs': opus_kept, 'one_way': one_way,
+        'selected_supplemental_mined_pairs': mined_kept, 'supplement_provenance': mined_info,
+        'clean_repeat': args.clean_repeat, 'tests': tests,
+        'note': 'Contains licensed source text; review source-specific permissions before redistribution.'})
+    model = train(model, tok, clean_train * args.clean_repeat + opus_kept + mined_kept, args, one_way=one_way)
+    report["finetuned"], outputs = evaluate(model, tok, tests, "fine-tuned", device=DEVICE, log=log)
 
     model.save_pretrained(args.out)
     tok.save_pretrained(args.out)
     with open(os.path.join(args.out, "eval_report.json"), "w", encoding="utf-8") as f:
         json.dump(report, f, indent=2)
     with open(os.path.join(args.out, "test_outputs.json"), "w", encoding="utf-8") as f:
-        json.dump({"tests": tests, "outputs": outputs}, f, ensure_ascii=False)
+        json.dump({"tests": tests, "outputs": outputs, 'base_outputs': base_outputs,
+                   'provenance': provenance}, f, ensure_ascii=False)
 
     print("\n" + "=" * 60)
     print(f"{'test set / direction':32} {'base':>8} {'fine-tuned':>11}")

@@ -1,0 +1,11 @@
+# Message to a friend
+
+I'm building Understand Kamba, a project for English-Kikamba translation and Kikamba speech. I've been fine-tuning models on Kaggle using the datasets I've been able to collect. I've made roughly four attempts across translation and voice, including trying different starting models, but I'm struggling to get consistent improvements in the quality people actually experience.
+
+For translation, the first saved fine-tuning report shows an improvement over the original NLLB model. The difficulty is that later experiments seem to have plateaued: adding back-translated data produced only small, mixed changes, and everyday translations still need work. The clean English-Kikamba dataset contains 1,415 pairs, with 1,324 used for training after holding out stories for testing. Most of those training pairs are formal FLORES sentences; the rest of the training mix includes filtered web-mined pairs.
+
+For voice, I've tried adapting Swahili and Kikuyu MMS models to Kikamba. The documented larger experiment uses about 2.2 hours from one speaker. Training loss decreased, but the generated speech was still unclear, sometimes robotic or glitchy, and the recorded automatic clarity check did not beat the original Swahili fallback. Changing the starting voice has not yet given me a voice I am happy to use.
+
+I don't want to assume that the only problem is too little data. I need help checking whether the bottleneck is data quality and coverage, preprocessing, the training setup, checkpoint selection, or the way I'm testing the results. There are also workflow issues to rule out: an earlier notebook could display an old report after a failed run, and the voice notebook uses training data for in-training evaluation and reuses its development prompts to choose the best checkpoint.
+
+Could you review the pipeline with me and help design one controlled experiment for each task? In particular, I'd like to verify that each run really trains and evaluates the intended model, that the data and language/audio preprocessing are correct, and that our tests reflect natural Kikamba translation and speech. I've organized the code and evidence in `training/review/README.md`, including what we know, what is still uncertain, and which files to inspect first.
