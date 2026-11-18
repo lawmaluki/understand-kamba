@@ -25,6 +25,7 @@ Measured quality, with confidence intervals, is in [docs/DOCUMENTATION.md §8](d
 | Hosting on Hugging Face and why | [docs/BACKEND-HOSTING-MIGRATION.md](docs/BACKEND-HOSTING-MIGRATION.md) |
 | Voice contributors, data handling, consent | [docs/CONTRIBUTOR-DATA-GUIDE.md](docs/CONTRIBUTOR-DATA-GUIDE.md) |
 | Reproducing the evaluation | [eval/README.md](eval/README.md) |
+| Reviewing translation training and voice quality | [training/review/README.md](training/review/README.md) |
 | The research paper | [paper/understand_kamba.pdf](paper/understand_kamba.pdf) |
 
 ## Quick start (local)

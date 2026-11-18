@@ -1,0 +1,15 @@
+{
+  "checks": [
+    "9 reference/prediction/report integrity checks passed",
+    "5 focused unit tests passed",
+    "3 reviewer form JavaScript syntax checks passed",
+    "25 PDF pages rendered and visually inspected; no text outside page bounds",
+    "Training and matched-evaluation CLIs load successfully"
+  ],
+  "not_run": [
+    "New full matched checkpoint inference",
+    "New model training or filtering ablation",
+    "Collection of human translation ratings"
+  ],
+  "pdf_sha256": "4313afc06d215ef0bc5afec12f588eb4f42b4d0f70051cf5d7c565d21860b5e5"
+}

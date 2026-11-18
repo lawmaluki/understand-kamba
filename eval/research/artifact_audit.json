@@ -1,0 +1,308 @@
+{
+  "generated_utc": "2026-11-13T12:09:05.045286+00:00",
+  "git_head": "fd66ef213d3b0a3a661ff3ac4cd36665048a4164",
+  "working_tree": "Contains uncommitted changes; individual file hashes identify audited contents",
+  "checks": [
+    {
+      "artifact": "en_to_kam references",
+      "pass": true
+    },
+    {
+      "artifact": "eval/outputs/mt/nllb-600m.en_to_kam.txt",
+      "pass": true
+    },
+    {
+      "artifact": "eval/outputs/mt/nllb-1.3b.en_to_kam.txt",
+      "pass": true
+    },
+    {
+      "artifact": "eval/outputs/mt/nllb-3.3b.en_to_kam.txt",
+      "pass": true
+    },
+    {
+      "artifact": "kam_to_en references",
+      "pass": true
+    },
+    {
+      "artifact": "eval/outputs/mt/nllb-600m.kam_to_en.txt",
+      "pass": true
+    },
+    {
+      "artifact": "eval/outputs/mt/nllb-1.3b.kam_to_en.txt",
+      "pass": true
+    },
+    {
+      "artifact": "eval/outputs/mt/nllb-3.3b.kam_to_en.txt",
+      "pass": true
+    },
+    {
+      "artifact": "fine-tuning local/public scores",
+      "pass": true
+    }
+  ],
+  "inventory": [
+    {
+      "path": "eval/human_study.py",
+      "bytes": 14528,
+      "sha256": "faaa74c68529053ac42d7267f042bb0be935f821753777a91e55389e660002a2"
+    },
+    {
+      "path": "eval/matched_finetune.py",
+      "bytes": 6886,
+      "sha256": "aec05be31d412768f1d94949b541a6a9427bac369eea80d48870a39330b94c8c"
+    },
+    {
+      "path": "eval/outputs/asr/farmerline.tsv",
+      "bytes": 129391,
+      "sha256": "3a9f025c2f494fbd925d564bf83011bff1c7a5103fd3393cbd5093a2c170aafa"
+    },
+    {
+      "path": "eval/outputs/asr/mms.tsv",
+      "bytes": 128758,
+      "sha256": "2876013b8bc3b48bb2c2aea4f6f31b6ff63551722997e205d2051bb659af5b31"
+    },
+    {
+      "path": "eval/outputs/llm/claude-session.json",
+      "bytes": 28511,
+      "sha256": "53da10a9782125e42a6f23ee025fde33b739cacbaeba9e844b980616626298ee"
+    },
+    {
+      "path": "eval/outputs/llm/nllb.json",
+      "bytes": 129916,
+      "sha256": "860e4de27b8dbbbc12cec17b1473beb0206bf9d04663db851a02fce55cc9d2f5"
+    },
+    {
+      "path": "eval/outputs/mt/nllb-1.3b.en_to_kam.txt",
+      "bytes": 158608,
+      "sha256": "18a8125ecf52713cd2e5df7b657de48951a232afd6a52baaec4562f8fea0ca57"
+    },
+    {
+      "path": "eval/outputs/mt/nllb-1.3b.kam_to_en.txt",
+      "bytes": 111657,
+      "sha256": "7ec55b01b73ab93f00ff8373d94e9c0ba0b73b726d8b3be0e2fb91b7e3637995"
+    },
+    {
+      "path": "eval/outputs/mt/nllb-3.3b.en_to_kam.txt",
+      "bytes": 168579,
+      "sha256": "ecc033db625ab25ec12962b28beba7ebcaf4dfc60762516fb662f995cb5a45d5"
+    },
+    {
+      "path": "eval/outputs/mt/nllb-3.3b.kam_to_en.txt",
+      "bytes": 120686,
+      "sha256": "f1b88582962b467a8aa3d8372ae341a211ff1af30cd693f12989b6efd47d37d4"
+    },
+    {
+      "path": "eval/outputs/mt/nllb-600m-fp16.en_to_kam.txt",
+      "bytes": 156492,
+      "sha256": "88ee236b724b6cb57e4d192cb0b1ab292844c06d8d1647fba9db78545ea482b7"
+    },
+    {
+      "path": "eval/outputs/mt/nllb-600m.en_to_kam.txt",
+      "bytes": 156383,
+      "sha256": "b2294ecfd6b74377cab2d09af6194a1bf195deebe892bc93a686bbac4a981dfc"
+    },
+    {
+      "path": "eval/outputs/mt/nllb-600m.kam_to_en.txt",
+      "bytes": 110712,
+      "sha256": "564dd0c779da86e5754b3ce86969e0be0425a26cd6c42a33510ad412c587c21d"
+    },
+    {
+      "path": "eval/outputs/tts/asr_transcripts.tsv",
+      "bytes": 70556,
+      "sha256": "88ee5a10bd2815de583624219d46f72f88aefba1133b4b840689b90523f90b97"
+    },
+    {
+      "path": "eval/outputs/tts/sentences.tsv",
+      "bytes": 16551,
+      "sha256": "f555ddecfecc932f9dc01326820c3bf24104d1da5d8c074e8c2759d8ebf1fad7"
+    },
+    {
+      "path": "eval/research/cached_int8_evaluation.json",
+      "bytes": 4696,
+      "sha256": "e19ddd2e1ba73ce23db816d0ab0adbf2f5e69cfe6264e735d40450fdee70d861"
+    },
+    {
+      "path": "eval/research/human_study/coordinator_manifest.json",
+      "bytes": 41961,
+      "sha256": "0030c5611a45502c3bd228869154300b38d4610cbcb55997c158ccdda4e6a408"
+    },
+    {
+      "path": "eval/research/human_study/PROTOCOL.md",
+      "bytes": 5392,
+      "sha256": "1ca5a0412f486c41bb425ff38afa6579252e3af7649f0738dd9e8b17dc836639"
+    },
+    {
+      "path": "eval/research/human_study/reviewer_R01.html",
+      "bytes": 105575,
+      "sha256": "0e59d2196cc1731441e1cd8e89f866169c77e0c21d3a2466207f95eded530bd8"
+    },
+    {
+      "path": "eval/research/human_study/reviewer_R02.html",
+      "bytes": 105575,
+      "sha256": "c9ff329e70a1dc72371c6b56777502e8f4f9e35dd18588e78b26f2cda9bb68eb"
+    },
+    {
+      "path": "eval/research/human_study/reviewer_R03.html",
+      "bytes": 105575,
+      "sha256": "9822aba0e00f20c37d3d319f67c0d16126729c7bd124cb7866fe1f1f91e3923a"
+    },
+    {
+      "path": "eval/research/overlap_flags.json",
+      "bytes": 1035,
+      "sha256": "adb6446cf5afab3c10a8691557e4176a64421736d6a66d2104384eed8cbd39ac"
+    },
+    {
+      "path": "eval/research/public_snapshot/base_scores.json",
+      "bytes": 136,
+      "sha256": "b395c03f106dc0d9a9307afed13a3eef1f3fa14e7910e55db7b86f7f87c9d89e"
+    },
+    {
+      "path": "eval/research/public_snapshot/config.json",
+      "bytes": 781,
+      "sha256": "66b6cf687606c859f2d6951f29f30ad36c08f7333e783f49fa0f24f97ec074a6"
+    },
+    {
+      "path": "eval/research/public_snapshot/eval_report.json",
+      "bytes": 643,
+      "sha256": "dbfafc40df42676d12f2b6b537a811a3a15eb2d7f074560cb7e3d385b2b1a417"
+    },
+    {
+      "path": "eval/research/public_snapshot/generation_config.json",
+      "bytes": 163,
+      "sha256": "5c13b259cd7b2b8223762e1117f59b0eb7547385cdce482fdb95f1df2ebe9f78"
+    },
+    {
+      "path": "eval/research/public_snapshot/inventory.json",
+      "bytes": 349,
+      "sha256": "aebf50ebc2df2c7d12d8b852e4a4d9bdb062149a8bc827285f3cf07f8d516b01"
+    },
+    {
+      "path": "eval/research/public_snapshot/README.md",
+      "bytes": 5300,
+      "sha256": "2e9fdcaef7c86a29a5ee337c340aa4ac188c2063a0a27916600b3d6e23b8c071"
+    },
+    {
+      "path": "eval/research/README.md",
+      "bytes": 6566,
+      "sha256": "92e07920ce419eec39e10628a8e7acddf2657c3846550a5f3c3d47407f752d81"
+    },
+    {
+      "path": "eval/research/voice_metadata_summary.json",
+      "bytes": 823,
+      "sha256": "39ba28737da23352a721968f47b7127af6eb1d2ecd280b18e1c6abccb508e2fb"
+    },
+    {
+      "path": "eval/research_audit.py",
+      "bytes": 9681,
+      "sha256": "ca1c6c3404ad4449ba138b4f43d2839781ce467be642829c6c2ee0aebfcb9394"
+    },
+    {
+      "path": "eval/research_metrics.py",
+      "bytes": 2596,
+      "sha256": "ee576786cd76885cdb204639cdc7fe2c239e5c0444311a8265844a7e677ba3be"
+    },
+    {
+      "path": "eval/research_tests/test_research.py",
+      "bytes": 3572,
+      "sha256": "49a2c308309c1c34afca7cf9989be7dbd385fd3b9fd97f1dc8967cec9311e9d8"
+    },
+    {
+      "path": "eval/results/asr_fleurs_test.json",
+      "bytes": 3276,
+      "sha256": "19d9e6565af722fdc36d953c910e0867126653de435fd9e21cdfdc8ddab699dd"
+    },
+    {
+      "path": "eval/results/finetune_nllb_1.3B.json",
+      "bytes": 1314,
+      "sha256": "53ada30be33efe0ef7495d184aedcf8ae8447316a9cbab4f40524d4ca257aa22"
+    },
+    {
+      "path": "eval/results/llm_compare_claude-session.json",
+      "bytes": 1078,
+      "sha256": "3c0ea968094a886544a6a8e659b75c2f98f819df5cdb542b3e1e336b4ac11cf8"
+    },
+    {
+      "path": "eval/results/mt_flores_devtest.json",
+      "bytes": 5330,
+      "sha256": "e197a30eb7cb027f1fc4b26dad28acb6481bd0808fb89a6a39762b14420fe5df"
+    },
+    {
+      "path": "eval/results/tts_asr_roundtrip.json",
+      "bytes": 3017,
+      "sha256": "74222b3a731cf58b393221c588ca76d892103914f5df3da83863dd4bf667d6c9"
+    },
+    {
+      "path": "paper/build_research_pdf.py",
+      "bytes": 13026,
+      "sha256": "1e7feb076c0a8ca818ca4c1215a48cb35190713e0c53e90c55b6bb10e58dcaab"
+    },
+    {
+      "path": "paper/research_figures.py",
+      "bytes": 4621,
+      "sha256": "eb2581c183de02c1dd5a24ac0c3bf5dd7d4461ad4778266dc7644723ed97fb84"
+    },
+    {
+      "path": "paper/understand_kamba_research.md",
+      "bytes": 73954,
+      "sha256": "8fa7e2d833cf51549e82c723548feee6ac186ba6d77629494836e927ec2f4142"
+    },
+    {
+      "path": "training/data/flores200_dev.tsv",
+      "bytes": 256162,
+      "sha256": "b60caa2412a4c0d39c64684f2402bba2119597882e55082514a690f42c6511d2"
+    },
+    {
+      "path": "training/data/flores200_devtest.tsv",
+      "bytes": 269087,
+      "sha256": "22aa57b63b9e94172a9ddb59e7c7fca28b5d866afcdc1cad0d711bf42eaaf6c2"
+    },
+    {
+      "path": "training/data/kam_eng.tsv",
+      "bytes": 417147,
+      "sha256": "cf78c96e6b955823367bec50f1cd2eaeb8aa5492f545a200b2a71516266b81b2"
+    },
+    {
+      "path": "training/data/kam_swh.tsv",
+      "bytes": 417242,
+      "sha256": "1cffc14a5e74dc9befd6d12969de1d4924cf4210f5a42a2672d16db7a782b8c1"
+    },
+    {
+      "path": "training/data/opus_filtered.tsv.gz",
+      "bytes": 908802,
+      "sha256": "d76f8e22b0ac0b0b06e5d8787e906d8103c42e7cf6dff9ff4255c19f6295d7f7"
+    },
+    {
+      "path": "training/finetune_nllb.py",
+      "bytes": 18215,
+      "sha256": "029e3949a49d8aa3cd465b12e6bc43b69e1012bd6427dd512d2f670b0ed935ad"
+    },
+    {
+      "path": "training/research_provenance.py",
+      "bytes": 1474,
+      "sha256": "df22d349c7791f7eaaf781c407949c81b8ec6360cbd0f71c8d1779120cd99910"
+    }
+  ],
+  "counts": {
+    "clean_train": 1324,
+    "opus_candidates": 14818,
+    "stories": 91,
+    "story_documents": 10,
+    "flores": 1012,
+    "overlap_stories": 2,
+    "overlap_flores": 2
+  },
+  "declared_clean_licenses": {
+    "CC-BY-4.0": 217,
+    "CC-BY-NC-4.0": 102,
+    "CC-BY-2.0-FR": 10,
+    "CC-BY-SA-4.0": 995
+  },
+  "gaps": [
+    "Historical matched base and adapted predictions absent locally and in public snapshot",
+    "Historical base checkpoint revision and training environment absent",
+    "Final selected 8890 OPUS-pair manifest absent",
+    "Root code LICENSE absent; data/model permissions must be tracked separately",
+    "No human ratings collected; pilot kit is prospective",
+    "No controlled filtering ablation or multi-seed training evidence recovered"
+  ]
+}

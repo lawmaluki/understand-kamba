@@ -1,0 +1,29 @@
+{
+  "args": {
+    "model": "facebook/nllb-200-distilled-1.3B",
+    "out": "nllb-kam-ft",
+    "keep_frac": 0.6,
+    "clean_repeat": 3,
+    "test_stories": 10,
+    "epochs": 2,
+    "lr": 0.0002,
+    "batch": 4,
+    "grad_accum": 8,
+    "lora_r": 16,
+    "skip_base_eval": false,
+    "max_steps": -1,
+    "smoke": false
+  },
+  "base": {
+    "stories/kam_to_en": 25.52,
+    "stories/en_to_kam": 26.78,
+    "flores_devtest/kam_to_en": 34.09,
+    "flores_devtest/en_to_kam": 27.66
+  },
+  "finetuned": {
+    "stories/kam_to_en": 37.09,
+    "stories/en_to_kam": 29.24,
+    "flores_devtest/kam_to_en": 44.33,
+    "flores_devtest/en_to_kam": 33.41
+  }
+}

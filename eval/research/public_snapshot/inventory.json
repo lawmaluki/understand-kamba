@@ -1,0 +1,15 @@
+{
+  "repo": "lawmaluki/nllb-200-1.3B-kamba-ft",
+  "revision": "e42769f558379f615b3283a8a26475958275548b",
+  "files": [
+    ".gitattributes",
+    "README.md",
+    "base_scores.json",
+    "config.json",
+    "eval_report.json",
+    "generation_config.json",
+    "model.safetensors",
+    "tokenizer.json",
+    "tokenizer_config.json"
+  ]
+}

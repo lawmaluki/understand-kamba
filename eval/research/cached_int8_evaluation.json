@@ -1,0 +1,156 @@
+{
+  "status": "New offline re-scoring of historical deployed int8 cache; NOT a fresh matched adaptation experiment",
+  "model_label": "lawmaluki/nllb-200-1.3B-kamba-ft-ct2-int8",
+  "historical_checkpoint_revision": null,
+  "cache_sha256": "860e4de27b8dbbbc12cec17b1473beb0206bf9d04663db851a02fce55cc9d2f5",
+  "python": "3.12.10",
+  "sacrebleu": "2.6.0",
+  "sampling": "FLORES first 100 rows, not random; all 91 held-out story rows across 10 documents",
+  "inference": "95% percentile bootstrap, 2000 resamples seed1234; story documents resampled as clusters; fixed model and references",
+  "results": {
+    "flores100/kam_to_en/T0/all": {
+      "n": 100,
+      "units": 100,
+      "chrf++": 46.07965219777494,
+      "ci95": [
+        43.02092103788644,
+        49.133494312603645
+      ],
+      "signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+      "resamples": 2000,
+      "seed": 1234
+    },
+    "flores100/kam_to_en/T0/exclude_candidate_overlap": {
+      "n": 100,
+      "units": 100,
+      "chrf++": 46.07965219777494,
+      "ci95": [
+        43.02092103788644,
+        49.133494312603645
+      ],
+      "signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+      "resamples": 2000,
+      "seed": 1234
+    },
+    "flores100/en_to_kam/T0/all": {
+      "n": 100,
+      "units": 100,
+      "chrf++": 35.01044071971428,
+      "ci95": [
+        32.6853668433048,
+        37.17733473875601
+      ],
+      "signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+      "resamples": 2000,
+      "seed": 1234
+    },
+    "flores100/en_to_kam/T0/exclude_candidate_overlap": {
+      "n": 100,
+      "units": 100,
+      "chrf++": 35.01044071971428,
+      "ci95": [
+        32.6853668433048,
+        37.17733473875601
+      ],
+      "signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+      "resamples": 2000,
+      "seed": 1234
+    },
+    "flores100/en_to_kam/T1/all": {
+      "n": 100,
+      "units": 100,
+      "chrf++": 40.94336639554395,
+      "ci95": [
+        38.63817243897128,
+        43.17475246953909
+      ],
+      "signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+      "resamples": 2000,
+      "seed": 1234
+    },
+    "flores100/en_to_kam/T1/exclude_candidate_overlap": {
+      "n": 100,
+      "units": 100,
+      "chrf++": 40.94336639554395,
+      "ci95": [
+        38.63817243897128,
+        43.17475246953909
+      ],
+      "signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+      "resamples": 2000,
+      "seed": 1234
+    },
+    "stories/kam_to_en/T0/all": {
+      "n": 91,
+      "units": 10,
+      "chrf++": 37.102859358965105,
+      "ci95": [
+        29.545053615346312,
+        46.50375554132411
+      ],
+      "signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+      "resamples": 2000,
+      "seed": 1234
+    },
+    "stories/kam_to_en/T0/exclude_candidate_overlap": {
+      "n": 89,
+      "units": 10,
+      "chrf++": 36.99669585301537,
+      "ci95": [
+        29.355268140564664,
+        46.36612028529157
+      ],
+      "signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+      "resamples": 2000,
+      "seed": 1234
+    },
+    "stories/en_to_kam/T0/all": {
+      "n": 91,
+      "units": 10,
+      "chrf++": 29.161661945498935,
+      "ci95": [
+        25.130121358912387,
+        35.17729515170865
+      ],
+      "signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+      "resamples": 2000,
+      "seed": 1234
+    },
+    "stories/en_to_kam/T0/exclude_candidate_overlap": {
+      "n": 89,
+      "units": 10,
+      "chrf++": 29.034156057500372,
+      "ci95": [
+        24.994553041168373,
+        35.04113639139587
+      ],
+      "signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+      "resamples": 2000,
+      "seed": 1234
+    },
+    "stories/en_to_kam/T1/all": {
+      "n": 91,
+      "units": 10,
+      "chrf++": 33.29800263379559,
+      "ci95": [
+        28.58064890359551,
+        38.578878697752224
+      ],
+      "signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+      "resamples": 2000,
+      "seed": 1234
+    },
+    "stories/en_to_kam/T1/exclude_candidate_overlap": {
+      "n": 89,
+      "units": 10,
+      "chrf++": 33.18968314249658,
+      "ci95": [
+        28.49533506689134,
+        38.43067888022899
+      ],
+      "signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.6.0",
+      "resamples": 2000,
+      "seed": 1234
+    }
+  }
+}

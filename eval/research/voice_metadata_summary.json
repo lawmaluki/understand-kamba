@@ -1,0 +1,21 @@
+{
+  "inspected_on": "2026-11-13",
+  "scope": "User-linked private voice contribution export; metadata only, audio not downloaded or listened to",
+  "repository_revision": "233ead348be38be7339f452680bb4b952a5e585f",
+  "metadata_sha256": "d20f3b73d0ebf3c0029bccf93136636f7fe38f5de72d54c84d02d930d5f8eb43",
+  "recordings": 22,
+  "distinct_speakers": 1,
+  "distinct_prompts": 21,
+  "metadata_duration_seconds": 179.85,
+  "duration_range_seconds": [
+    1.04,
+    14.61
+  ],
+  "sample_rates": [
+    16000
+  ],
+  "nonempty_transcripts": 22,
+  "nonempty_consent_version_fields": 22,
+  "evaluation_rating_fields_found": [],
+  "interpretation": "Voice collection evidence, not an adequacy/fluency rating study; consent-version presence does not itself verify consent scope or authorise audio redistribution."
+}

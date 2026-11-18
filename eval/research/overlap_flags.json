@@ -1,0 +1,39 @@
+{
+  "method": "NFC+casefold; Unicode word-token sets; either-side Jaccard >=0.8",
+  "scope": "1324 clean training pairs plus ALL 14818 OPUS candidates; final 8890 OPUS subset unavailable",
+  "interpretation": "Conservative candidate overlap; not proof of actual exposure or replication of historical flags",
+  "flags": {
+    "stories-0030": [
+      {
+        "language": "kam",
+        "jaccard": 1.0,
+        "candidate_row": 4904,
+        "candidate_pool": "opus_candidate"
+      }
+    ],
+    "stories-0032": [
+      {
+        "language": "kam",
+        "jaccard": 1.0,
+        "candidate_row": 1916,
+        "candidate_pool": "opus_candidate"
+      }
+    ],
+    "flores-0313": [
+      {
+        "language": "kam",
+        "jaccard": 1.0,
+        "candidate_row": 805,
+        "candidate_pool": "clean_train"
+      }
+    ],
+    "flores-0893": [
+      {
+        "language": "kam",
+        "jaccard": 1.0,
+        "candidate_row": 781,
+        "candidate_pool": "clean_train"
+      }
+    ]
+  }
+}

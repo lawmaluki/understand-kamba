@@ -21,3 +21,10 @@ __pycache__/
 training/data/review/
 # Office lock files
 ~$*
+# Human study returns and coordinator contact/consent records stay private.
+eval/research/human_private/
+# The blinding key of the human study: reviewers must not see which system wrote each item.
+eval/research/human_study/coordinator_manifest.json
+# Editor settings and generated figures/PDFs (rebuild with paper/build_research_pdf.py)
+.vscode/
+output/
