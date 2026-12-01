@@ -1,0 +1,11 @@
+# Build the frontend, rather than publishing the repository itself.
+[build]
+  base = "web"
+  command = "npm run build"
+  publish = "out"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # next.config.ts uses output: "export", so no server runtime is needed.
+  NETLIFY_NEXT_PLUGIN_SKIP = "true"
+  NEXT_PUBLIC_API_BASE_URL = "https://lawmaluki-understand-kamba-api.hf.space"
